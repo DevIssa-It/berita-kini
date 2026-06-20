@@ -1,0 +1,28 @@
+<!-- Headline Hero -->
+<app-headline
+  *ngIf="!showBookmarksOnly"
+  [articles]="articles"
+  [selectedCategory]="selectedCategory"
+  [loading]="loading"
+  (articleClick)="onArticleSelect($event)">
+</app-headline>
+
+<!-- Popular Row (hidden in bookmarks mode, skips index 0 to avoid duplicating main headline) -->
+<app-popular
+  *ngIf="!showBookmarksOnly && articles.length > 1"
+  [articles]="articles.slice(1)"
+  [loading]="loading"
+  (articleClick)="onArticleSelect($event)">
+</app-popular>
+
+<!-- Article Grid (shows either category feed or saved bookmarks) -->
+<app-article-grid
+  [articles]="showBookmarksOnly ? bookmarkedArticles : articles"
+  [loading]="loading"
+  [isBookmarksMode]="showBookmarksOnly"
+  (articleClick)="onArticleSelect($event)"
+  (sourceFilterChange)="onSourceFilterChange($event)">
+</app-article-grid>
+
+<!-- Travel Promo Banner -->
+<app-promo-banner></app-promo-banner>

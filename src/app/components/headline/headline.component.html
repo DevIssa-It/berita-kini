@@ -1,0 +1,96 @@
+<!-- Hero Section -->
+<section
+  class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+  *ngIf="articles && articles.length > 0 && !loading">
+
+  <!-- Left text content with smooth transition -->
+  <div class="space-y-6" [class.animate-slide-left]="!isAnimating">
+    <div class="flex items-center gap-2">
+      <span class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Headline</span>
+      <span class="text-xs bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded font-semibold">{{ currentArticle.source }}</span>
+    </div>
+    <h1
+      class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white leading-tight cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+      (click)="viewArticle($event)">
+      {{ currentArticle.title }}
+    </h1>
+    <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed line-clamp-4">
+      {{ currentArticle.contentSnippet }}
+    </p>
+    <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
+      <i class="fa-regular fa-calendar"></i>
+      <span>{{ currentArticle.isoDate | date:'dd MMMM yyyy' }}</span>
+    </div>
+    <a
+      href="#"
+      class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+      (click)="viewArticle($event)">
+      Baca Selengkapnya <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+    </a>
+  </div>
+
+  <!-- Right image with smooth transition -->
+  <div>
+    <div class="overflow-hidden rounded-2xl shadow-lg bg-gray-100 dark:bg-slate-800 h-[420px]">
+      <img
+        [src]="currentArticle.image.large || currentArticle.image.small || 'assets/placeholder.jpg'"
+        [alt]="currentArticle.title"
+        fallbackSrc
+        class="w-full h-full object-cover cursor-pointer transition-all duration-500 hover:scale-[1.03]"
+        [class.animate-slide-right]="!isAnimating"
+        (click)="viewArticle($event)">
+    </div>
+  </div>
+</section>
+
+<!-- Pagination: Dot Indicators and Arrows -->
+<div
+  class="flex flex-col items-center gap-4 mt-8"
+  *ngIf="articles && articles.length > 1 && !loading">
+  <div class="flex justify-center items-center gap-4 text-gray-500 dark:text-gray-400 text-sm font-medium">
+    <button
+      class="hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer p-1.5 transition-colors focus:outline-none"
+      (click)="prevArticle()"
+      title="Sebelumnya">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <span class="text-gray-900 dark:text-white font-bold tracking-wider">
+      {{ currentIndex + 1 }} <span class="text-gray-400 font-normal">/</span> {{ maxHeadlines }}
+    </span>
+    <button
+      class="hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer p-1.5 transition-colors focus:outline-none"
+      (click)="nextArticle()"
+      title="Berikutnya">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Dot Navigation -->
+  <div class="flex gap-2">
+    <button
+      *ngFor="let dot of dotsArray; let idx = index"
+      class="w-2 h-2 rounded-full transition-all duration-300 focus:outline-none cursor-pointer"
+      [class.bg-blue-600]="currentIndex === idx"
+      [class.w-5]="currentIndex === idx"
+      [class.bg-gray-300]="currentIndex !== idx"
+      [class.dark:bg-slate-700]="currentIndex !== idx"
+      (click)="selectIndex(idx)"
+      [title]="'Slide ' + (idx + 1)">
+    </button>
+  </div>
+</div>
+
+<!-- Skeleton Loader -->
+<section class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" *ngIf="loading">
+  <div class="space-y-6">
+    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/4 skeleton"></div>
+    <div class="h-10 bg-gray-200 dark:bg-slate-800 rounded w-full skeleton"></div>
+    <div class="h-10 bg-gray-200 dark:bg-slate-800 rounded w-5/6 skeleton"></div>
+    <div class="space-y-3">
+      <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-full skeleton"></div>
+      <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-5/6 skeleton"></div>
+    </div>
+    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/3 skeleton"></div>
+  </div>
+  <div class="h-[420px] bg-gray-200 dark:bg-slate-800 rounded-2xl w-full skeleton"></div>
+</section>

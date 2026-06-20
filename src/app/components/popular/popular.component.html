@@ -1,0 +1,54 @@
+<!-- Berita Terpopuler -->
+<section class="mt-16 animate-fade-in" *ngIf="articles && articles.length > 0 && !loading">
+  <div class="border-l-4 border-blue-600 pl-3 mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Berita Terpopuler</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div
+      *ngFor="let article of articles.slice(0, 3); let i = index"
+      class="flex gap-4 relative cursor-pointer group"
+      (click)="onArticleClick(article)">
+
+      <!-- Rank Badge -->
+      <div class="absolute -top-3 -left-3 bg-[#313f53] dark:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold z-10 border-4 border-white dark:border-slate-900 text-sm">
+        {{ i + 1 }}
+      </div>
+
+      <div class="overflow-hidden rounded-xl w-28 h-24 flex-shrink-0 shadow-sm">
+        <img
+          [src]="article.image.small || 'assets/placeholder.jpg'"
+          [alt]="article.title"
+          fallbackSrc
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+
+      <div class="flex flex-col justify-between py-1 flex-1">
+        <h3 class="font-bold text-gray-900 dark:text-white leading-snug line-clamp-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+          {{ article.title }}
+        </h3>
+        <div class="text-xs text-gray-500 dark:text-gray-400 flex gap-2 items-center mt-1">
+          <span class="text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">{{ article.category }}</span>
+          <span>•</span>
+          <span>{{ article.isoDate | date:'dd MMM yyyy' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skeleton Loader -->
+<section class="mt-16 animate-fade-in" *ngIf="loading">
+  <div class="border-l-4 border-blue-600 pl-3 mb-8">
+    <div class="h-8 bg-gray-200 rounded w-48 skeleton"></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="flex gap-4 relative" *ngFor="let i of [1, 2, 3]">
+      <div class="rounded-xl w-28 h-24 bg-gray-200 skeleton flex-shrink-0"></div>
+      <div class="flex flex-col justify-between py-1 flex-1">
+        <div class="h-4 bg-gray-200 rounded w-full skeleton mb-2"></div>
+        <div class="h-4 bg-gray-200 rounded w-5/6 skeleton mb-2"></div>
+        <div class="h-3 bg-gray-200 rounded w-1/2 skeleton"></div>
+      </div>
+    </div>
+  </div>
+</section>

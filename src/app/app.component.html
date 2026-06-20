@@ -1,0 +1,18 @@
+<app-header
+  [categories]="categories"
+  [selectedCategory]="selectedCategory"
+  [bookmarkCount]="bookmarkCount"
+  [showBookmarks]="showBookmarksOnly"
+  [isDarkMode]="themeService.isDarkMode"
+  (categoryChange)="onCategoryChange($event)"
+  (bookmarksToggle)="onBookmarksToggle()"
+  (themeToggle)="onThemeToggle()">
+</app-header>
+
+<div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+  <main class="py-4">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<app-footer></app-footer>

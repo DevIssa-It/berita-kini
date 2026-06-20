@@ -1,0 +1,151 @@
+<!-- Header / Navbar -->
+<header
+  class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center w-full transition-all duration-300 border-b"
+  [class.bg-[#0090FF]]="isScrolled"
+  [class.text-white]="isScrolled"
+  [class.border-transparent]="isScrolled"
+  [class.shadow-md]="isScrolled"
+  [class.py-5]="isScrolled"
+  [class.py-7]="!isScrolled"
+  [class.bg-white]="!isScrolled"
+  [class.dark:bg-slate-900]="!isScrolled"
+  [class.border-gray-100]="!isScrolled"
+  [class.dark:border-slate-800]="!isScrolled">
+
+  <div class="max-w-[1600px] mx-auto w-full flex justify-between items-center px-4 sm:px-6 lg:px-8">
+    <a href="#" class="flex items-center cursor-pointer" (click)="onLogoClick($event)">
+      <img
+        [src]="isScrolled ? 'Logo-White.svg' : 'Logo.svg'"
+        alt="Berita Kini Logo"
+        class="h-10 w-auto object-contain transition-all duration-300"
+        [class.dark:brightness-110]="!isScrolled">
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex gap-8 font-medium items-center">
+      <button
+        *ngFor="let cat of categories"
+        class="transition-all duration-300 focus:outline-none text-sm lg:text-base cursor-pointer"
+        [class.text-white]="isScrolled"
+        [class.hover:text-blue-200]="isScrolled"
+        [class.font-bold]="selectedCategory === cat && !showBookmarks"
+        [ngClass]="{'bg-white/20': selectedCategory === cat && !showBookmarks && isScrolled}"
+        [class.px-3]="selectedCategory === cat && !showBookmarks && isScrolled"
+        [class.py-1]="selectedCategory === cat && !showBookmarks && isScrolled"
+        [class.rounded-full]="selectedCategory === cat && !showBookmarks && isScrolled"
+        [class.text-gray-500]="!isScrolled && selectedCategory !== cat"
+        [class.dark:text-gray-400]="!isScrolled && selectedCategory !== cat"
+        [class.text-blue-600]="!isScrolled && selectedCategory === cat && !showBookmarks"
+        [class.dark:text-blue-400]="!isScrolled && selectedCategory === cat && !showBookmarks"
+        [class.hover:text-blue-600]="!isScrolled"
+        [class.dark:hover:text-blue-400]="!isScrolled"
+        (click)="selectCategory(cat)">
+        {{ cat | titlecase }}
+      </button>
+
+      <!-- Bookmarks Toggle -->
+      <button
+        class="relative transition-colors focus:outline-none flex items-center justify-center w-8 h-8 cursor-pointer"
+        [class.text-white]="isScrolled"
+        [class.hover:text-blue-200]="isScrolled"
+        [class.text-blue-600]="!isScrolled && showBookmarks"
+        [class.dark:text-blue-400]="!isScrolled && showBookmarks"
+        [class.text-gray-500]="!isScrolled && !showBookmarks"
+        [class.dark:text-gray-400]="!isScrolled && !showBookmarks"
+        [class.hover:text-blue-600]="!isScrolled"
+        [class.dark:hover:text-blue-400]="!isScrolled"
+        (click)="toggleBookmarks()"
+        title="Bookmarks">
+        <i class="fa-solid fa-bookmark text-lg"></i>
+        <span
+          class="absolute -top-1 -right-1 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border bg-red-500"
+          [class.border-transparent]="isScrolled"
+          [class.border-white]="!isScrolled"
+          *ngIf="bookmarkCount > 0">
+          {{ bookmarkCount }}
+        </span>
+      </button>
+
+      <!-- Dark Mode Toggle -->
+      <button
+        class="transition-colors focus:outline-none text-lg flex items-center justify-center w-8 h-8 cursor-pointer"
+        [class.text-white]="isScrolled"
+        [class.hover:text-blue-200]="isScrolled"
+        [class.text-gray-500]="!isScrolled"
+        [class.dark:text-gray-400]="!isScrolled"
+        [class.hover:text-blue-600]="!isScrolled"
+        [class.dark:hover:text-blue-400]="!isScrolled"
+        (click)="toggleTheme()"
+        title="Toggle Theme">
+        <i class="fa-solid" [class.fa-moon]="!isDarkMode" [class.fa-sun]="isDarkMode"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button
+      class="md:hidden text-2xl focus:outline-none transition-colors duration-300 cursor-pointer"
+      [class.text-white]="isScrolled"
+      [class.text-gray-500]="!isScrolled"
+      [class.dark:text-gray-400]="!isScrolled"
+      [class.hover:text-blue-600]="!isScrolled"
+      [class.dark:hover:text-blue-400]="!isScrolled"
+      (click)="toggleMobileMenu()">
+      <i class="fa-solid" [class.fa-bars]="!mobileMenuOpen" [class.fa-xmark]="mobileMenuOpen"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div
+  class="md:hidden fixed top-[96px] left-0 right-0 z-40 flex flex-col gap-3 py-4 border-b px-6 animate-fade-in transition-colors duration-300"
+  [class.top-[80px]]="isScrolled"
+  [class.bg-[#0090FF]]="isScrolled"
+  [class.text-white]="isScrolled"
+  [class.border-transparent]="isScrolled"
+  [class.bg-white]="!isScrolled"
+  [class.dark:bg-slate-900]="!isScrolled"
+  [class.border-gray-100]="!isScrolled"
+  [class.dark:border-slate-800]="!isScrolled"
+  *ngIf="mobileMenuOpen">
+  <button
+    *ngFor="let cat of categories"
+    class="text-left font-medium py-1.5 border-b last:border-0 text-sm transition-colors duration-300 cursor-pointer"
+    [ngClass]="{'border-white/20': isScrolled, 'dark:border-slate-800/40': !isScrolled}"
+    [class.text-white]="isScrolled"
+    [class.font-bold]="selectedCategory === cat && !showBookmarks"
+    [class.text-gray-500]="!isScrolled && selectedCategory !== cat"
+    [class.dark:text-gray-400]="!isScrolled && selectedCategory !== cat"
+    [class.text-blue-600]="!isScrolled && selectedCategory === cat && !showBookmarks"
+    [class.dark:text-blue-400]="!isScrolled && selectedCategory === cat && !showBookmarks"
+    [class.border-gray-50]="!isScrolled"
+    (click)="selectCategory(cat); toggleMobileMenu()">
+    {{ cat | titlecase }}
+  </button>
+
+  <div class="flex items-center gap-6 pt-3">
+    <!-- Bookmarks Toggle -->
+    <button
+      class="relative font-medium flex items-center gap-2 text-sm focus:outline-none transition-colors duration-300 cursor-pointer"
+      [class.text-white]="isScrolled"
+      [class.text-gray-500]="!isScrolled"
+      [class.dark:text-gray-400]="!isScrolled"
+      (click)="toggleBookmarks(); toggleMobileMenu()">
+      <i class="fa-solid fa-bookmark text-base"></i>
+      <span>Bookmark ({{ bookmarkCount }})</span>
+    </button>
+
+    <!-- Dark Mode Toggle -->
+    <button
+      class="font-medium flex items-center gap-2 text-sm focus:outline-none transition-colors duration-300 cursor-pointer"
+      [class.text-white]="isScrolled"
+      [class.text-gray-500]="!isScrolled"
+      [class.dark:text-gray-400]="!isScrolled"
+      (click)="toggleTheme(); toggleMobileMenu()">
+      <i class="fa-solid text-base" [class.fa-moon]="!isDarkMode" [class.fa-sun]="isDarkMode"></i>
+      <span>Mode {{ isDarkMode ? 'Terang' : 'Gelap' }}</span>
+    </button>
+  </div>
+</div>
+
+<!-- Placeholder to prevent layout shift due to fixed header -->
+<div class="transition-all duration-300 h-[96px]" [class.h-[80px]]="isScrolled"></div>
