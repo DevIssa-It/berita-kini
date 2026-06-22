@@ -15,10 +15,10 @@
   <div class="max-w-[1600px] mx-auto w-full flex justify-between items-center px-4 sm:px-6 lg:px-8">
     <a href="#" class="flex items-center cursor-pointer" (click)="onLogoClick($event)">
       <img
-        [src]="isScrolled ? 'Logo-White.svg' : 'Logo.svg'"
+        [src]="(isScrolled || isDarkMode) ? 'Logo-White.svg' : 'Logo.svg'"
         alt="Berita Kini Logo"
         class="h-10 w-auto object-contain transition-all duration-300"
-        [class.dark:brightness-110]="!isScrolled">
+        [class.dark:brightness-110]="!isScrolled && !isDarkMode">
     </a>
 
     <!-- Desktop Navigation -->
